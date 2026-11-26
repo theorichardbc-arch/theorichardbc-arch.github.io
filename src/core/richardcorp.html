@@ -1,0 +1,110 @@
+---
+mise-en-page: nue
+sitemap: non
+---
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RichardCorp</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #000;
+    color: #0f0;
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 6px #0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  #acces { text-align: center; }
+  #acces label { display: block; margin-bottom: 1rem; font-size: 1.2rem; }
+  #mdp {
+    background: #000;
+    color: #0f0;
+    border: 1px solid #0f0;
+    font: inherit;
+    font-size: 1.1rem;
+    padding: 0.5rem;
+    width: min(80vw, 320px);
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 8px #0f0;
+  }
+  #erreur {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  #erreur .boite {
+    background: #000;
+    border: 1px solid #0f0;
+    box-shadow: 0 0 12px #0f0;
+    padding: 1.5rem;
+    text-align: center;
+    max-width: 360px;
+  }
+  #fermer {
+    background: #000;
+    color: #0f0;
+    border: 1px solid #0f0;
+    font: inherit;
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+  }
+  #contenu { display: none; max-width: 600px; margin: 0 auto; padding: 3rem 1.5rem; line-height: 1.6; text-align: justify; }
+</style>
+</head>
+
+<body>
+
+<div id="acces">
+  <label for="mdp">mot de passe :</label>
+  <input type="text" id="mdp" autofocus autocomplete="off" autocapitalize="off" spellcheck="false">
+</div>
+
+<div id="erreur">
+  <div class="boite">
+    <p>Mot de passe incorrect : erreur 12. Contactez le support pour plus d'information.</p>
+    <button type="button" id="fermer">OK</button>
+  </div>
+</div>
+
+<div id="contenu">
+  <h1>RichardCorp</h1>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</div>
+
+<script>
+  var MOT_DE_PASSE = '$$%!HQG43n01@@51$8z@K';
+
+  function verifier() {
+    if (document.getElementById('mdp').value === MOT_DE_PASSE) {
+      document.getElementById('acces').style.display = 'none';
+      document.body.style.display = 'block';
+      document.getElementById('contenu').style.display = 'block';
+    } else {
+      document.getElementById('erreur').style.display = 'flex';
+    }
+  }
+  document.getElementById('fermer').addEventListener('click', function() {
+    document.getElementById('erreur').style.display = 'none';
+    document.getElementById('mdp').focus();
+  });
+  document.getElementById('mdp').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') verifier();
+  });
+</script>
+
+</body>
+</html>
